@@ -45,6 +45,15 @@ function key() {
       ? dpapi(stored.slice(6), "Unprotect")
       : stored.replace(/^raw:/, "");
     cachedKey = Buffer.from(raw, "base64");
+
+    // If Windows couldn't wrap the key on the day it was made, it was saved as a restricted plain file.
+    // Wrap it now. The wrapped copy is unwrapped and checked before it replaces the plain one.
+    if (win && stored.startsWith("raw:")) {
+      try {
+        const wrapped = dpapi(stored.slice(4), "Protect");
+        if (dpapi(wrapped, "Unprotect") === stored.slice(4)) fs.writeFileSync(KEY_FILE, "dpapi:" + wrapped, { mode: 0o600 });
+      } catch { /* try again next start */ }
+    }
     return cachedKey;
   }
 

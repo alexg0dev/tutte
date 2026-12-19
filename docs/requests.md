@@ -26,7 +26,7 @@ Tunny and Sprat may run on our own servers or on third-party inference providers
 
 Keeping it private takes more than not writing it down, because a model will happily talk about itself. So the output filter does two things:
 
-- If a reply repeats 8 or more consecutive words of Tutte's own instructions, the whole reply is replaced with `[withheld]`.
+- If a reply repeats about 16 or more consecutive words of Tutte's own instructions, or one of a few phrases that only appear there, the whole reply is replaced with `[withheld]`. It used to trigger at 8 words, which blocked ordinary answers that happened to share a common phrase with the instructions.
 - Names we keep private (provider, base model, internal hostnames) are replaced with "our model" wherever they appear, including inside tool results.
 
 The list of private names is set by the service at startup. It isn't in this repository, for the obvious reason.

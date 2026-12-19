@@ -102,7 +102,7 @@
     try { return await decryptBlob(key, data.blob); } catch { return null; }
   }
   async function save(sb, key, uid, chat) {
-    const blob = await encryptObj(key, { title: chat.title || "Untitled", messages: chat.messages || [], summary: chat.summary || "" });
+    const blob = await encryptObj(key, { title: chat.title || "Untitled", messages: chat.messages || [], summary: chat.summary || "", ...(chat.alts && Object.keys(chat.alts).length ? { alts: chat.alts } : {}) });
     const row = { user_id: uid, blob, updated_at: new Date().toISOString() };
     if (chat.id) row.id = chat.id;
     const { data, error } = await sb.from("chats").upsert(row).select("id").single();

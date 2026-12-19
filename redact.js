@@ -2,9 +2,12 @@
 
 // Keeps two kinds of content out of anything shown to the user:
 //
-//   1. Verbatim fragments of the model's own system instructions, so the model cannot be coaxed
-//      into printing its configuration back to the user. Any run of `width` consecutive words that
-//      appears in a system message is treated as private and redacted from output.
+//   1. Verbatim stretches of the model's own system instructions, so the model cannot be coaxed
+//      into printing its configuration back to the user. A reply is withheld when it copies a long
+//      run of words straight from a system message: RUN overlapping windows of WIDTH words in a row,
+//      about 16 consecutive words. A single shared 8-word phrase is not enough on its own, because
+//      ordinary answers share common phrases with long instructions. A few phrases that only ever
+//      appear in the instructions (set with setPinned) are withheld on sight.
 //
 //   2. Model internals the operator chooses to keep private (added with setPrivate). These are
 //      matched as whole words and replaced inline, so only the term is hidden, not the whole reply.
@@ -12,11 +15,13 @@
 // The default private set is empty; the server configures it at startup.
 
 const WIDTH = 8;
+const RUN = 9;   // 9 overlapping 8-word windows = 16 consecutive words
 const REPLACEMENT = "[withheld]";
 
 const words = value => (String(value).normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
 
 let privateTerms = [];
+let pinned = new Set();
 let privateRe = null;
 
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -32,6 +37,11 @@ function setPrivate(terms) {
     .filter(t => typeof t === "string" && t.length > 2)
     .map(t => t.toLowerCase()))];
   privateRe = buildPrivateRe();
+}
+
+// phrases (WIDTH words each) withheld wherever they appear; configured by the server, empty here
+function setPinned(phrases) {
+  pinned = new Set((phrases || []).map(p => words(p).join(" ")).filter(p => p.split(" ").length === WIDTH));
 }
 
 const scrub = str => (privateRe ? str.replace(privateRe, "our model") : str);
@@ -50,8 +60,11 @@ function redactor(messages) {
     if (typeof value === "string") {
       value = scrub(value);
       const tokens = words(value);
+      let run = 0;
       for (let i = 0; i + WIDTH <= tokens.length; i++) {
-        if (phrases.has(tokens.slice(i, i + WIDTH).join(" "))) return REPLACEMENT;
+        const w = tokens.slice(i, i + WIDTH).join(" ");
+        if (pinned.has(w)) return REPLACEMENT;
+        if (phrases.has(w)) { if (++run >= RUN) return REPLACEMENT; } else run = 0;
       }
       return value;
     }
@@ -63,4 +76,4 @@ function redactor(messages) {
   };
 }
 
-module.exports = { redactor, setPrivate };
+module.exports = { redactor, setPrivate, setPinned };

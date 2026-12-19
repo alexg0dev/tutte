@@ -43,6 +43,7 @@ With Node 20 or newer:
 ```
 node test/cloud-chats.test.js
 node test/redact.test.js
+node test/run-journal.test.js
 ```
 
 The sync tests run `cloud-chats.js` against a fake account and check that the account only ever holds the wrapped key, that a wrong passphrase is refused, that a second device unlocks the same key, and that a saved chat is ciphertext on the server and opens on the other device.
