@@ -6,20 +6,7 @@ It's source-available, not open source. See [License](#license).
 
 ## A note from Sandro
 
-Hey, it's Sandro, the main dev here at Tutte. This is some info about the project and how your data is handled.
-
-I'd rather show you than ask you to trust me, so the code that touches your chats and files is all in this repo. If you're about to install an app from a small team you've never heard of, being careful is the right call. Read it, run the tests, check the installer hash. If something doesn't match what we say here, tell me and I'll fix it.
-
-What it comes down to:
-
-- I can't read your chats. Synced chats are encrypted on your device before they leave it, so our servers only ever hold scrambled data, and the key stays with you.
-- Nothing you send is used to train anything, ours or anyone else's.
-- When a message goes to the model it carries the conversation, not who you are. No name, no email, no account ID.
-- What the app keeps on your PC is encrypted too, so someone browsing your files can't just open your chat history.
-
-Tutte is still early and the installer isn't signed yet (that's on its way). Until it is, I've tried to make everything else as easy to check as I can.
-
-Sandro
+Hey, it's Sandro, I'm the main dev at Tutte. I know it's a big ask to install something from a small team you've never heard of, and I'd be careful too, so I've put the bits that deal with your data here where you can read them yourself. Your chats are encrypted on your own machine before anything gets synced, which means we only ever store stuff we can't read, and we don't use anything you send to train models. The installer isn't signed yet because we're still waiting on the certificate, so Windows will moan at you, and if you want to hold off until that's sorted I get it. If you spot anything in here that doesn't match what we say, open an issue and I'll sort it.
 
 ## The short version
 
