@@ -17,7 +17,6 @@ Hey, it's Sandro, I'm the main dev at Tutte. I know it's a big ask to install so
 - Synced chats are encrypted on your device before upload. We store ciphertext.
 - Everything the Windows app saves on your computer is encrypted: chats, tasks in progress, memory, your GitHub token, plugin settings, saved findings. Here's [the full list](docs/on-your-computer.md).
 - A task Tutte is working on is saved encrypted as it goes, so a restart doesn't lose it.
-- Replies are filtered so the model can't recite its instructions or name the systems behind it.
 - Every installer is on GitHub with its hash, and you can [check yours in one command](docs/verify-your-download.md).
 
 The details, including where each of these stops, are in [docs/requests.md](docs/requests.md), [docs/encryption.md](docs/encryption.md) and [docs/on-your-computer.md](docs/on-your-computer.md).
@@ -29,7 +28,6 @@ The details, including where each of these stops, are in [docs/requests.md](docs
 | [`chat-crypto.js`](chat-crypto.js) | Encrypts chat history saved on your computer (desktop app). |
 | [`cloud-chats.js`](cloud-chats.js) | Encrypts chats on your device before they sync, and handles the key. |
 | [`run-journal.js`](run-journal.js) | Saves a task in progress, encrypted, so it survives a restart (desktop app). |
-| [`redact.js`](redact.js) | Filters the model's output before it's shown to you. |
 | [`verify-download.ps1`](verify-download.ps1) | Checks your installer is byte for byte the one we published. |
 | [`test/`](test) | Tests you can run with Node 20 or newer. |
 
@@ -39,7 +37,7 @@ The installer isn't code-signed yet (our certificate is still being processed), 
 
 ## What isn't
 
-The model service, its configuration, prompts and keys. Tunny and Sprat may run on our own servers or on third-party inference providers, and we don't publish which providers or base models are involved. [docs/requests.md](docs/requests.md) covers what that means for your data. In short, nothing above changes.
+The model service itself and its keys. Everything that touches your data is here.
 
 ## Found a problem?
 

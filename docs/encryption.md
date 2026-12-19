@@ -42,7 +42,6 @@ With Node 20 or newer:
 
 ```
 node test/cloud-chats.test.js
-node test/redact.test.js
 node test/run-journal.test.js
 ```
 
