@@ -13,7 +13,7 @@ Hey, it's Sandro, I'm the main dev at Tutte. I know it's a big ask to install so
 - Requests to the model carry your conversation and files, never your account ID, name or email.
 - Every request is routed only to endpoints with a zero-data-retention policy, with logging and training off.
 - We don't train any model on what you send.
-- Some models in the picker (Grok, Meta's model and others) aren't hosted by us. Your prompts are stripped of who you are before they reach those companies, and they've committed to not keeping, reading or training on them. You're trusting them on that, so [here's the detail](docs/requests.md#models-we-dont-host).
+- Some models in the picker (Grok, Meta's model and others) aren't hosted by us. We don't attach your name, email, account or IP address to what reaches those companies, and they've committed to not keeping, reading or training on them. You're trusting them on that, so [here's the detail](docs/requests.md#models-we-dont-host).
 - Chat history on your computer is encrypted with AES-256-GCM, under a key tied to your Windows account.
 - Synced chats are encrypted on your device before upload. We store ciphertext.
 - Everything the Windows app saves on your computer is encrypted: chats, tasks in progress, memory, your GitHub token, plugin settings, saved findings. Here's [the full list](docs/on-your-computer.md).
@@ -38,7 +38,7 @@ The installer isn't code-signed yet (our certificate is still being processed), 
 
 ## What isn't
 
-The model service itself and its keys. Everything that touches your data is here.
+The model service itself and its keys. What's here is the code that saves, encrypts and syncs your data.
 
 ## Found a problem?
 

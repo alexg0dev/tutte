@@ -19,9 +19,9 @@ Tutte's service doesn't write your messages to its logs. If the model returns an
 
 Not every model in the picker runs on our servers. Grok is run by xAI, Meta's model by Meta's providers, and a few others the same way. When you pick one of those, your request goes to that company to be answered.
 
-Before it leaves us, it's stripped of anything that says who you are: no account ID, name, email or IP address, so to them it's just a request from Tutte. They've committed to not keeping your prompts, not reading them and not training on them.
+We don't attach anything that says who you are: no account ID, name, email or IP address, so to them it's just a request from Tutte. The message itself goes as you wrote it, so if you type your name or paste something personal, that's in there. They've committed to not keeping your prompts, not reading them and not training on them.
 
-That's their promise, though, not something we can check from the outside. If you'd rather your prompts never reach another company, stick to Tunny and Sprat.
+That's their promise, though, not something we can check from the outside. Tunny and Sprat can run on outside providers too, on the same terms, so picking them doesn't mean your prompts stay only with us.
 
 ## Where chats are kept
 
